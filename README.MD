@@ -45,6 +45,38 @@ INSIDE/
 
 ```
 
+
+---
+
+## 🌍 Datasets and Tasks
+
+We evaluate INSIDE across diverse workloads. As summarized in the following table, the tasks span multiple representative domains, including general question answering, long-form QA, mathematical reasoning, and structured code generation (Text-to-SQL).
+
+| Task | Dataset | # training samples | # test samples | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| General QA | [MS MARCO](https://microsoft.github.io/msmarco/) | 808,731 | 101,093 | Large-scale QA derived from Bing search logs |
+| General QA | [GooAQ](https://github.com/allenai/gooaq) | 3,112,679 | 2,500 | Large-scale QA mined from Google search logs |
+| General QA | [PopQA](https://huggingface.co/datasets/akariasai/PopQA) | 11,267 | 3,000 | QA benchmark focused on long-tail entities |
+| General QA | [PopQA_Hotspot](https://github.com/ZJU-DAILY/INSIDE/blob/main/data/popqa/popqa_hotspot.jsonl) | 70,000 | 10,765 | Synthetic benchmark reflecting realistic hotspot workloads |
+| Long-form QA | [ELI5](https://github.com/facebookresearch/ELI5) | 216,147 | 10,000 | Long-form QA dataset to evaluate token overhead |
+| Math Problem Solving | [GSM8K](https://huggingface.co/datasets/openai/gsm8k) | 7,473 | 1,319 | Grade-school math word problems |
+| Text-to-SQL | [Spider](https://github.com/taoyds/spider?tab=readme-ov-file) | 7,000 | 1,034 | Cross-domain semantic parsing and Text-to-SQL |
+
+
+## 📊 Baselines
+
+We evaluate INSIDE against a comprehensive suite of representative retrieval, routing, and caching systems. For each paradigm, the most competitive state-of-the-art method is chosen as the representative baseline. Besides, we compare our framework with pure edge/cloud execution strategies. The baselines are shown below:
+
+| Baseline | Year | Conference / Journal | Paper |
+| :--- | :--- | :--- | :--- |
+| [Self-RAG](https://github.com/AkariAsai/self-rag) | 2024 | ICLR | Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection |
+| [RouteLLM](https://github.com/lm-sys/RouteLLM) | 2024 | arXiv | RouteLLM: Learning to Route LLMs with Preference Data |
+| [GPTCache](https://github.com/zilliztech/gptcache) | 2023 | NLP-OSS | GPTCache: An Open-Source Semantic Cache for LLM Applications |
+| [IC-Cache](https://arxiv.org/abs/2501.12689) | 2025 | SOSP | IC-Cache: Efficient Large Language Model Serving via In-Context Caching |
+| **All-Edge** | - | Baseline | All queries are processed locally by Qwen2.5-7B without retrieval |
+| **All-ICL** | - | Baseline | All queries use retrieval-augmented few-shot prompting on the edge |
+| **All-Cloud** | - | Upper-bound | All queries are processed by the cloud LLM (DeepSeek-V3.2) |
+
 ---
 
 ## Quick Start
@@ -65,7 +97,7 @@ Download **Qwen2.5-7B-Instruct** from HuggingFace and place it under the `models
 
 ### Step 3: Download the Datasets
 
-Download datasets and place them under 'data/'.
+Download datasets and place them under `data/`.
 
 ### Step 4: Configure the DeepSeek API Key
 
