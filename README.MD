@@ -65,17 +65,17 @@ We evaluate INSIDE across diverse workloads. As summarized in the following tabl
 
 ## 📊 Baselines
 
-We evaluate INSIDE against a comprehensive suite of representative retrieval, routing, and caching systems. For each paradigm, the most competitive state-of-the-art method is chosen as the representative baseline. Besides, we compare our framework with pure edge/cloud execution strategies. The baselines are shown below:
+We evaluate INSIDE against a comprehensive suite of representative retrieval, routing, and caching systems. Besides, we compare our framework with pure edge/cloud execution strategies. The baselines are shown below:
 
 | Baseline | Year | Conference / Journal | Paper |
 | :--- | :--- | :--- | :--- |
 | [Self-RAG](https://github.com/AkariAsai/self-rag) | 2024 | ICLR | Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection |
-| [RouteLLM](https://github.com/lm-sys/RouteLLM) | 2024 | arXiv | RouteLLM: Learning to Route LLMs with Preference Data |
+| [RouteLLM](https://github.com/lm-sys/RouteLLM) | 2025 | ICLR | RouteLLM: Learning to Route LLMs with Preference Data |
 | [GPTCache](https://github.com/zilliztech/gptcache) | 2023 | NLP-OSS | GPTCache: An Open-Source Semantic Cache for LLM Applications |
 | [IC-Cache](https://arxiv.org/abs/2501.12689) | 2025 | SOSP | IC-Cache: Efficient Large Language Model Serving via In-Context Caching |
-| **All-Edge** | - | Baseline | All queries are processed locally by Qwen2.5-7B without retrieval |
-| **All-ICL** | - | Baseline | All queries use retrieval-augmented few-shot prompting on the edge |
-| **All-Cloud** | - | Upper-bound | All queries are processed by the cloud LLM (DeepSeek-V3.2) |
+| **All-Edge** | - | - | All queries are processed locally by Qwen2.5-7B without retrieval |
+| **All-ICL** | - | - | All queries use retrieval-augmented few-shot prompting on the edge |
+| **All-Cloud** | - | - | All queries are processed by the cloud LLM (DeepSeek-V3.2) |
 
 ---
 
@@ -108,7 +108,7 @@ Open `codes/core/cloud_client.py` and set your DeepSeek API key.
 Open `codes/test/run_experiment.py` and adjust the experiment configuration at the top of the file:
 
 ```python
-CURRENT_DATASET = "MS"              # Dataset: popqa_hotspot, MS, eli5, gsm8k, spider
+CURRENT_DATASET = "popqa_hotspot"              # Dataset: popqa_hotspot, MS, gooaq, eli5, gsm8k, spider
 TEST_DAYS = 1                       # Number of simulation days
 SAMPLES_PER_DAY = 1000              # Test samples per day
 INIT_INDEX_SIZE = 70000             # Initial index size from training data
