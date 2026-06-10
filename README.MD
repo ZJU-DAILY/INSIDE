@@ -37,13 +37,11 @@ INSIDE/
 │       ├── rejudge_prediction_dump.py  
 │       └── tojsonl.py               
 │
-└── datasets/                        
-   ├── popqa/
-   ├── MS/
-   ├── eli5/
-   ├── gsm8k/
-   ├── spider/
-   └── gooaq/
+└── data/                        
+   └── popqa/
+        └── popqa_hotspot.jsonl   
+        
+
 ```
 
 ---
@@ -64,11 +62,15 @@ python -m spacy download en_core_web_sm
 
 Download **Qwen2.5-7B-Instruct** from HuggingFace and place it under the `models/` directory.
 
-### Step 3: Configure the DeepSeek API Key
+### Step 3: Download the Datasets
+
+Download datasets and place them under 'data/'.
+
+### Step 4: Configure the DeepSeek API Key
 
 Open `codes/core/cloud_client.py` and set your DeepSeek API key. 
 
-### Step 4: Configure and Run Experiments
+### Step 5: Configure and Run Experiments
 
 Open `codes/test/run_experiment.py` and adjust the experiment configuration at the top of the file:
 
@@ -88,6 +90,6 @@ python run_experiment.py
 
 > **Note:** On first run, the system will build the cluster index from the training data, which may take a while. The built index is automatically saved to `saved_indices/` and will be reused on subsequent runs.
 
-### Step 5: Check Results
+### Step 6: Check Results
 
 After the experiment completes, results are stored in the `log/` directory.
